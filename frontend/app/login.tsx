@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -15,7 +15,21 @@ import {
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuthStore } from '../src/store/authStore';
-import { Ionicons } from '@expo/vector-icons';
+
+// Simple icon component that works on web
+const Icon = ({ name, size = 20, color = '#666' }: { name: string; size?: number; color?: string }) => {
+  const icons: Record<string, string> = {
+    'mail-outline': '✉',
+    'lock-closed-outline': '🔒',
+    'eye-outline': '👁',
+    'eye-off-outline': '🙈',
+  };
+  return (
+    <Text style={{ fontSize: size, color, width: size + 4, textAlign: 'center' }}>
+      {icons[name] || '•'}
+    </Text>
+  );
+};
 
 export default function LoginScreen() {
   const router = useRouter();
