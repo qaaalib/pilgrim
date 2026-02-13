@@ -167,7 +167,7 @@ export default function DashboardScreen() {
                 onPress={() => router.push(item.route as any)}
               >
                 <View style={[styles.menuIcon, { backgroundColor: item.color + '20' }]}>
-                  <Ionicons name={item.icon as any} size={28} color={item.color} />
+                  <Icon name={item.icon} size={28} color={item.color} />
                 </View>
                 <Text style={styles.menuLabel}>{item.label}</Text>
               </TouchableOpacity>
