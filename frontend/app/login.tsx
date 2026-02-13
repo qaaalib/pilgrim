@@ -39,8 +39,13 @@ export default function LoginScreen() {
     setIsLoading(true);
     try {
       await login(email.trim(), password);
-      // Navigation handled by index.tsx based on role
-      router.replace('/');
+      // Get user from store after login
+      const authState = useAuthStore.getState();
+      if (authState.user?.role === 'admin') {
+        router.replace('/admin/dashboard');
+      } else {
+        router.replace('/scanner/select-checkpoint');
+      }
     } catch (error: any) {
       Alert.alert(
         'Login Failed',
