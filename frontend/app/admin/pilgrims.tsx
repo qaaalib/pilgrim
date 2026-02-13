@@ -144,7 +144,7 @@ export default function PilgrimsScreen() {
           <Text style={styles.pilgrimName}>{item.full_name}</Text>
           {item.assistance_needed && (
             <View style={styles.assistanceBadge}>
-              <Ionicons name="accessibility" size={14} color="#ff5722" />
+              <Icon name="medkit" size={14} color="#ff5722" />
             </View>
           )}
         </View>
@@ -157,22 +157,22 @@ export default function PilgrimsScreen() {
       </TouchableOpacity>
       <View style={styles.pilgrimActions}>
         <TouchableOpacity style={styles.actionButton} onPress={() => viewProfile(item)}>
-          <Ionicons name="eye-outline" size={20} color="#666" />
+          <Icon name="eye-outline" size={20} color="#666" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.actionButton} onPress={() => showQR(item)}>
-          <Ionicons name="qr-code" size={20} color="#1a5f4a" />
+          <Icon name="qr-code" size={20} color="#1a5f4a" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.actionButton} onPress={() => showPrint(item)}>
-          <Ionicons name="print-outline" size={20} color="#9c27b0" />
+          <Icon name="print-outline" size={20} color="#9c27b0" />
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.actionButton}
           onPress={() => router.push({ pathname: '/admin/pilgrim-form', params: { id: item.id } })}
         >
-          <Ionicons name="pencil" size={20} color="#2196f3" />
+          <Icon name="pencil" size={20} color="#2196f3" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.actionButton} onPress={() => handleDelete(item)}>
-          <Ionicons name="trash" size={20} color="#f44336" />
+          <Icon name="trash" size={20} color="#f44336" />
         </TouchableOpacity>
       </View>
     </View>
