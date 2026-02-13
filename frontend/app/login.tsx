@@ -39,6 +39,7 @@ export default function LoginScreen() {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const { width } = useWindowDimensions();
+  const passwordRef = useRef<TextInput>(null);
   
   // Responsive: constrain form width on large screens
   const isLargeScreen = width > 600;
@@ -92,7 +93,7 @@ export default function LoginScreen() {
 
             <View style={styles.form}>
               <View style={styles.inputContainer}>
-                <Ionicons name="mail-outline" size={20} color="#666" style={styles.inputIcon} />
+                <Icon name="mail-outline" size={20} color="#666" />
                 <TextInput
                   style={styles.input}
                   placeholder="Email"
@@ -102,24 +103,30 @@ export default function LoginScreen() {
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoCorrect={false}
+                  returnKeyType="next"
+                  onSubmitEditing={() => passwordRef.current?.focus()}
+                  blurOnSubmit={false}
                 />
               </View>
 
               <View style={styles.inputContainer}>
-                <Ionicons name="lock-closed-outline" size={20} color="#666" style={styles.inputIcon} />
+                <Icon name="lock-closed-outline" size={20} color="#666" />
                 <TextInput
+                  ref={passwordRef}
                   style={styles.input}
                   placeholder="Password"
                   placeholderTextColor="#999"
                   value={password}
                   onChangeText={setPassword}
                   secureTextEntry={!showPassword}
+                  returnKeyType="go"
+                  onSubmitEditing={handleLogin}
                 />
                 <TouchableOpacity
                   onPress={() => setShowPassword(!showPassword)}
                   style={styles.eyeIcon}
                 >
-                  <Ionicons
+                  <Icon
                     name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                     size={20}
                     color="#666"
