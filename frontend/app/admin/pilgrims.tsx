@@ -232,7 +232,7 @@ export default function PilgrimsScreen() {
               style={styles.printAllChip}
               onPress={() => setShowBulkPrintModal(true)}
             >
-              <Ionicons name="print-outline" size={16} color="#fff" />
+              <Icon name="print-outline" size={16} color="#fff" />
               <Text style={styles.printAllChipText}>Print All</Text>
             </TouchableOpacity>
           </View>
@@ -256,7 +256,7 @@ export default function PilgrimsScreen() {
               contentContainerStyle={styles.listContent}
               ListEmptyComponent={
                 <View style={styles.emptyContainer}>
-                  <Ionicons name="people-outline" size={64} color="#ccc" />
+                  <Icon name="people-outline" size={64} color="#ccc" />
                   <Text style={styles.emptyText}>No pilgrims found</Text>
                 </View>
               }
@@ -269,13 +269,13 @@ export default function PilgrimsScreen() {
               style={styles.scanPassportButton}
               onPress={() => router.push('/admin/mrz-scan')}
             >
-              <Ionicons name="card-outline" size={24} color="#fff" />
+              <Icon name="document" size={24} color="#fff" />
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.addButton}
               onPress={() => router.push('/admin/pilgrim-form')}
             >
-              <Ionicons name="add" size={28} color="#fff" />
+              <Icon name="add" size={28} color="#fff" />
             </TouchableOpacity>
           </View>
         </View>
