@@ -20,7 +20,10 @@
         "backgroundColor": "#1a5f4a"
       },
       "edgeToEdgeEnabled": true,
-      "permissions": ["CAMERA", "VIBRATE"]
+      "permissions": [
+        "CAMERA",
+        "VIBRATE"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -43,7 +46,9 @@
         {
           "cameraPermission": "Scan QR codes to check in pilgrims"
         }
-      ]
+      ],
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

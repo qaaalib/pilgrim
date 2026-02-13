@@ -819,31 +819,114 @@ async def parse_mrz_text(request: MRZParseRequest, current_user: UserInDB = Depe
 async def ocr_mrz_image(request: MRZImageRequest, current_user: UserInDB = Depends(require_admin)):
     """Extract MRZ from passport image using OCR - image is NOT stored"""
     try:
+        logger.info("Starting MRZ OCR processing")
+        
         # Decode base64 image
-        image_data = base64.b64decode(request.image_base64)
+        try:
+            image_data = base64.b64decode(request.image_base64)
+            logger.info(f"Decoded image data, size: {len(image_data)} bytes")
+        except Exception as e:
+            logger.error(f"Base64 decode failed: {e}")
+            return MRZParseResponse(success=False, error="Invalid image data format")
+        
         image = Image.open(io.BytesIO(image_data))
+        width, height = image.size
+        logger.info(f"Image opened: {image.size}, mode: {image.mode}")
         
-        # Convert to grayscale for better OCR
-        if image.mode != 'L':
-            image = image.convert('L')
+        # Convert to RGB if needed
+        if image.mode == 'RGBA':
+            image = image.convert('RGB')
         
-        # OCR with Tesseract - optimized for MRZ
-        custom_config = r'--oem 3 --psm 6 -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<'
-        text = pytesseract.image_to_string(image, config=custom_config)
+        # Convert to grayscale
+        gray_image = image.convert('L')
         
-        # Find MRZ lines (lines with < character and length >= 30)
-        lines = text.strip().split('\n')
-        mrz_lines = [l.strip() for l in lines if '<' in l and len(l.strip()) >= 30]
+        from PIL import ImageEnhance, ImageFilter
         
-        if len(mrz_lines) < 2:
-            return MRZParseResponse(success=False, error="Could not detect MRZ lines in image. Please ensure passport MRZ zone is clearly visible.")
+        # Apply high contrast enhancement - this is key for MRZ detection
+        enhanced = ImageEnhance.Contrast(gray_image).enhance(2.5)
+        enhanced = enhanced.filter(ImageFilter.SHARPEN)
         
-        # Parse the last 2 MRZ lines (in case there's noise before)
-        result = parse_mrz_lines(mrz_lines[-2], mrz_lines[-1])
+        # Try multiple PSM modes - 4, 6, and 11 work best for MRZ
+        configs = [
+            '--oem 3 --psm 4',
+            '--oem 3 --psm 6',
+            '--oem 3 --psm 11',
+        ]
+        
+        line1_candidates = []  # Name line (starts with P<)
+        line2_candidates = []  # Data line (passport number, dates)
+        
+        for config in configs:
+            try:
+                text = pytesseract.image_to_string(enhanced, config=config)
+                
+                for line in text.split('\n'):
+                    # Clean up the line
+                    clean = line.replace(' ', '').upper()
+                    
+                    if len(clean) < 30:
+                        continue
+                    
+                    # Line 1: Name line - starts with P<
+                    if clean.startswith('P<') and '<' in clean[2:] and len(clean) >= 40:
+                        # Clean up any garbage at the end
+                        clean = ''.join(c for c in clean if c.isalnum() or c == '<')
+                        if len(clean) >= 40:
+                            line1_candidates.append(clean)
+                            logger.info(f"Found Line1 candidate: {clean}")
+                    
+                    # Line 2: Data line - starts with alphanumeric, NOT P<
+                    # Format: [passport_number][country_code][dob][gender][expiry][personal_num][check]
+                    elif not clean.startswith('P<') and clean[0].isalnum():
+                        # Check if it has the right pattern: mix of letters and numbers
+                        alpha_count = sum(1 for c in clean[:20] if c.isalpha())
+                        digit_count = sum(1 for c in clean[:20] if c.isdigit())
+                        
+                        if digit_count >= 8 and alpha_count >= 2 and len(clean) >= 40:
+                            # Clean up - keep only alphanumeric and <
+                            clean = ''.join(c for c in clean if c.isalnum() or c == '<')
+                            if len(clean) >= 40:
+                                line2_candidates.append(clean)
+                                logger.info(f"Found Line2 candidate: {clean}")
+                                
+            except Exception as e:
+                logger.warning(f"OCR config {config} failed: {e}")
+                continue
+        
+        # Select best candidates
+        if not line1_candidates:
+            logger.warning("No Line1 (name line) found")
+            return MRZParseResponse(
+                success=False,
+                error="Could not find passport name line (P<...). Please use a clearer image or Manual entry."
+            )
+        
+        if not line2_candidates:
+            logger.warning("No Line2 (data line) found")
+            return MRZParseResponse(
+                success=False,
+                error="Could not find passport data line. Please use a clearer image or Manual entry."
+            )
+        
+        # Pick the longest/best candidates
+        line1 = max(line1_candidates, key=len)[:44]  # MRZ line 1 is 44 chars
+        line2 = max(line2_candidates, key=len)[:44]  # MRZ line 2 is 44 chars
+        
+        # Normalize: pad with < if too short
+        line1 = line1.ljust(44, '<')
+        line2 = line2.ljust(44, '<')
+        
+        logger.info(f"Final MRZ - Line1: {line1}, Line2: {line2}")
+        
+        # Parse the MRZ lines
+        result = parse_mrz_lines(line1, line2)
         if "error" in result:
+            logger.warning(f"MRZ parse error: {result['error']}")
             return MRZParseResponse(success=False, error=result["error"])
         
+        logger.info(f"MRZ parsed successfully: {result.get('full_name', 'unknown')}")
         return MRZParseResponse(success=True, data=result)
+        
     except Exception as e:
         logger.error(f"MRZ OCR failed: {str(e)}")
         return MRZParseResponse(success=False, error=f"OCR processing failed: {str(e)}")

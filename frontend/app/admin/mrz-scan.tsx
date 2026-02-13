@@ -111,6 +111,8 @@ export default function MRZScanScreen() {
     }
   };
 
+  const [pendingBase64, setPendingBase64] = useState<string | null>(null);
+
   const pickImage = async () => {
     try {
       // Request permission
@@ -133,15 +135,60 @@ export default function MRZScanScreen() {
         setSelectedImage(asset.uri);
         
         if (asset.base64) {
+          setPendingBase64(asset.base64);
           setIsProcessing(true);
           await processImageOCR(asset.base64);
         } else {
-          Alert.alert('Error', 'Could not read image data. Please try another image.');
+          // On web, base64 might not be available directly
+          // Store the URI and let user manually trigger processing
+          console.log('Base64 not available, image URI:', asset.uri);
+          setPendingBase64(null);
+          Alert.alert(
+            'Image Selected', 
+            'Image loaded. Tap "Extract Data" to process the passport.',
+            [{ text: 'OK' }]
+          );
         }
       }
     } catch (error: any) {
       console.error('Image picker error:', error);
       Alert.alert('Error', 'Failed to pick image');
+    }
+  };
+
+  const processSelectedImage = async () => {
+    if (!selectedImage) {
+      Alert.alert('Error', 'No image selected');
+      return;
+    }
+
+    setIsProcessing(true);
+    try {
+      // Try to fetch the image and convert to base64
+      const response = await fetch(selectedImage);
+      const blob = await response.blob();
+      
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        const base64data = reader.result as string;
+        // Remove the data:image/xxx;base64, prefix
+        const base64 = base64data.split(',')[1];
+        if (base64) {
+          await processImageOCR(base64);
+        } else {
+          Alert.alert('Error', 'Could not process image. Please try manual entry.');
+          setIsProcessing(false);
+        }
+      };
+      reader.onerror = () => {
+        Alert.alert('Error', 'Failed to read image file');
+        setIsProcessing(false);
+      };
+      reader.readAsDataURL(blob);
+    } catch (error: any) {
+      console.error('Image processing error:', error);
+      Alert.alert('Error', 'Failed to process image. Please try manual entry.');
+      setIsProcessing(false);
     }
   };
 
@@ -171,7 +218,21 @@ export default function MRZScanScreen() {
         );
       }
     } catch (error: any) {
-      Alert.alert('Error', 'OCR processing failed. Please try manual entry.');
+      console.error('OCR processing error:', error);
+      const errorMessage = error.response?.status === 403 
+        ? 'Session expired. Please log in again.'
+        : error.response?.status === 401
+        ? 'Not authorized. Please log in again.'
+        : error.response?.data?.detail || error.message || 'OCR processing failed.';
+      
+      Alert.alert(
+        'Processing Error', 
+        errorMessage,
+        [
+          { text: 'Try Again', onPress: () => processSelectedImage() },
+          { text: 'Manual Entry', onPress: () => setScanMode('manual') },
+        ]
+      );
     } finally {
       setIsProcessing(false);
     }
@@ -428,7 +489,10 @@ export default function MRZScanScreen() {
                   <Image source={{ uri: selectedImage }} style={styles.selectedImage} resizeMode="contain" />
                   <TouchableOpacity 
                     style={styles.removeImageButton}
-                    onPress={() => setSelectedImage(null)}
+                    onPress={() => {
+                      setSelectedImage(null);
+                      setPendingBase64(null);
+                    }}
                   >
                     <Ionicons name="close-circle" size={28} color="#f44336" />
                   </TouchableOpacity>
@@ -449,13 +513,25 @@ export default function MRZScanScreen() {
               </View>
             )}
 
+            {/* Show Extract Data button when image is selected but not processed */}
+            {selectedImage && !isProcessing && !extractedData && (
+              <TouchableOpacity 
+                style={styles.extractButton} 
+                onPress={processSelectedImage}
+              >
+                <Ionicons name="scan-outline" size={20} color="#fff" />
+                <Text style={styles.extractButtonText}>Extract Passport Data</Text>
+              </TouchableOpacity>
+            )}
+
             <View style={styles.tipsCard}>
-              <Ionicons name="information-circle-outline" size={20} color="#666" />
+              <Ionicons name="warning-outline" size={20} color="#ff9800" />
               <View style={styles.tipsContent}>
-                <Text style={styles.tipsTitle}>Tips for best results:</Text>
-                <Text style={styles.tipsText}>• Ensure the MRZ (bottom 2 lines) is clearly visible</Text>
-                <Text style={styles.tipsText}>• Avoid glare and shadows</Text>
-                <Text style={styles.tipsText}>• Image should be well-lit and focused</Text>
+                <Text style={styles.tipsTitle}>Important:</Text>
+                <Text style={styles.tipsText}>• Select the ORIGINAL passport image file</Text>
+                <Text style={styles.tipsText}>• Do NOT use screenshots - OCR won't work</Text>
+                <Text style={styles.tipsText}>• MRZ zone (2 lines at bottom) must be clear</Text>
+                <Text style={styles.tipsText}>• If OCR fails, use "Manual" tab to type MRZ</Text>
               </View>
             </View>
 
@@ -511,7 +587,10 @@ export default function MRZScanScreen() {
               <Text style={styles.cancelBtnText}>Cancel</Text>
             </TouchableOpacity>
           </ScrollView>
-        ) : (
+        )}
+
+        {/* Camera Mode */}
+        {scanMode === 'camera' && (
           <View style={styles.cameraContainer}>
             {permission?.granted ? (
               <CameraView
@@ -562,6 +641,25 @@ const styles = StyleSheet.create({
   modeTabActive: { borderBottomWidth: 2, borderBottomColor: '#1a5f4a' },
   modeTabText: { fontSize: 14, color: '#666' },
   modeTabTextActive: { color: '#1a5f4a', fontWeight: '600' },
+  // File upload styles
+  fileContainer: { padding: 20, flexGrow: 1 },
+  fileUploadArea: { marginBottom: 20 },
+  selectedImageContainer: { position: 'relative', alignItems: 'center' },
+  selectedImage: { width: '100%', height: 200, borderRadius: 12 },
+  removeImageButton: { position: 'absolute', top: 8, right: 8 },
+  uploadButton: { backgroundColor: '#fff', borderRadius: 12, padding: 32, alignItems: 'center', borderWidth: 2, borderColor: '#e0e0e0', borderStyle: 'dashed' },
+  uploadTitle: { fontSize: 18, fontWeight: '600', color: '#333', marginTop: 12 },
+  uploadSubtitle: { fontSize: 14, color: '#666', marginTop: 4 },
+  processingOverlay: { alignItems: 'center', padding: 20 },
+  processingText: { fontSize: 14, color: '#666', marginTop: 12 },
+  tipsCard: { flexDirection: 'row', backgroundColor: '#fff8e1', padding: 16, borderRadius: 12, marginBottom: 20 },
+  tipsContent: { flex: 1, marginLeft: 12 },
+  tipsTitle: { fontSize: 14, fontWeight: '600', color: '#f57c00', marginBottom: 4 },
+  tipsText: { fontSize: 13, color: '#666', marginTop: 2 },
+  selectButton: { flexDirection: 'row', backgroundColor: '#1a5f4a', padding: 16, borderRadius: 12, alignItems: 'center', justifyContent: 'center', gap: 8 },
+  selectButtonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  extractButton: { flexDirection: 'row', backgroundColor: '#ff9800', padding: 16, borderRadius: 12, alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 16 },
+  extractButtonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
   manualContainer: { padding: 20 },
   manualTitle: { fontSize: 22, fontWeight: 'bold', color: '#333', marginBottom: 8 },
   manualSubtitle: { fontSize: 14, color: '#666', marginBottom: 20 },

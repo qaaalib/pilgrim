@@ -10,17 +10,25 @@ import {
   ActivityIndicator,
   Alert,
   Modal,
+  useWindowDimensions,
+  Platform,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as api from '../../src/services/api';
 import { QRDisplay } from '../../src/components/QRDisplay';
+import { PrintBadge, BulkPrintBadges } from '../../src/components/PrintBadge';
 import type { Pilgrim, Group } from '../../src/types';
 
 export default function PilgrimsScreen() {
   const router = useRouter();
   const { groupId, groupName } = useLocalSearchParams<{ groupId?: string; groupName?: string }>();
+  const { width } = useWindowDimensions();
+  
+  // Responsive breakpoints
+  const isLargeScreen = width > 768;
+  const containerMaxWidth = isLargeScreen ? 900 : '100%';
   
   const [pilgrims, setPilgrims] = useState<Pilgrim[]>([]);
   const [groups, setGroups] = useState<Group[]>([]);
@@ -30,6 +38,8 @@ export default function PilgrimsScreen() {
   const [selectedGroupId, setSelectedGroupId] = useState<string | null>(groupId || null);
   const [selectedPilgrim, setSelectedPilgrim] = useState<Pilgrim | null>(null);
   const [showQRModal, setShowQRModal] = useState(false);
+  const [showPrintModal, setShowPrintModal] = useState(false);
+  const [showBulkPrintModal, setShowBulkPrintModal] = useState(false);
 
   useEffect(() => {
     // If groupId is passed from Groups page, set it
@@ -78,25 +88,39 @@ export default function PilgrimsScreen() {
   }, [searchQuery, selectedGroupId]);
 
   const handleDelete = async (pilgrim: Pilgrim) => {
-    Alert.alert(
-      'Delete Pilgrim',
-      `Are you sure you want to delete ${pilgrim.full_name}?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Delete',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await api.deletePilgrim(pilgrim.id);
-              loadData();
-            } catch (error) {
-              Alert.alert('Error', 'Failed to delete pilgrim');
-            }
+    if (Platform.OS === 'web') {
+      // Use browser confirm for web
+      const confirmed = window.confirm(`Are you sure you want to delete ${pilgrim.full_name}?`);
+      if (confirmed) {
+        try {
+          await api.deletePilgrim(pilgrim.id);
+          loadData();
+        } catch (error) {
+          window.alert('Failed to delete pilgrim');
+        }
+      }
+    } else {
+      // Use Alert for native
+      Alert.alert(
+        'Delete Pilgrim',
+        `Are you sure you want to delete ${pilgrim.full_name}?`,
+        [
+          { text: 'Cancel', style: 'cancel' },
+          {
+            text: 'Delete',
+            style: 'destructive',
+            onPress: async () => {
+              try {
+                await api.deletePilgrim(pilgrim.id);
+                loadData();
+              } catch (error) {
+                Alert.alert('Error', 'Failed to delete pilgrim');
+              }
+            },
           },
-        },
-      ]
-    );
+        ]
+      );
+    }
   };
 
   const showQR = (pilgrim: Pilgrim) => {
@@ -108,8 +132,13 @@ export default function PilgrimsScreen() {
     router.push({ pathname: '/admin/pilgrim-profile', params: { id: pilgrim.id } });
   };
 
+  const showPrint = (pilgrim: Pilgrim) => {
+    setSelectedPilgrim(pilgrim);
+    setShowPrintModal(true);
+  };
+
   const renderPilgrim = ({ item }: { item: Pilgrim }) => (
-    <View style={styles.pilgrimCard}>
+    <View style={[styles.pilgrimCard, isLargeScreen && styles.pilgrimCardLarge]}>
       <TouchableOpacity style={styles.pilgrimInfo} onPress={() => viewProfile(item)}>
         <View style={styles.pilgrimHeader}>
           <Text style={styles.pilgrimName}>{item.full_name}</Text>
@@ -133,6 +162,9 @@ export default function PilgrimsScreen() {
         <TouchableOpacity style={styles.actionButton} onPress={() => showQR(item)}>
           <Ionicons name="qr-code" size={20} color="#1a5f4a" />
         </TouchableOpacity>
+        <TouchableOpacity style={styles.actionButton} onPress={() => showPrint(item)}>
+          <Ionicons name="print-outline" size={20} color="#9c27b0" />
+        </TouchableOpacity>
         <TouchableOpacity
           style={styles.actionButton}
           onPress={() => router.push({ pathname: '/admin/pilgrim-form', params: { id: item.id } })}
@@ -148,91 +180,104 @@ export default function PilgrimsScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom']}>
-      <View style={styles.container}>
-        {/* Group Header if filtering by group */}
-        {groupName && (
-          <View style={styles.groupHeader}>
-            <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-              <Ionicons name="arrow-back" size={20} color="#1a5f4a" />
-            </TouchableOpacity>
-            <Text style={styles.groupHeaderText}>{groupName}</Text>
-            <Text style={styles.groupHeaderCount}>{pilgrims.length} pilgrims</Text>
+      <View style={[styles.container, isLargeScreen && { alignItems: 'center' }]}>
+        <View style={[styles.contentWrapper, { maxWidth: containerMaxWidth }]}>
+          {/* Group Header if filtering by group */}
+          {groupName && (
+            <View style={styles.groupHeader}>
+              <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
+                <Ionicons name="arrow-back" size={20} color="#1a5f4a" />
+              </TouchableOpacity>
+              <Text style={styles.groupHeaderText}>{groupName}</Text>
+              <Text style={styles.groupHeaderCount}>{pilgrims.length} pilgrims</Text>
+            </View>
+          )}
+          
+          {/* Search and Filter */}
+          <View style={styles.searchContainer}>
+            <View style={[styles.searchInputWrapper, isLargeScreen && { maxWidth: 500 }]}>
+              <Ionicons name="search" size={20} color="#999" />
+              <TextInput
+                style={styles.searchInput}
+                placeholder="Search by name or passport..."
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+              />
+            </View>
           </View>
-        )}
-        
-        {/* Search and Filter */}
-        <View style={styles.searchContainer}>
-          <View style={styles.searchInputWrapper}>
-            <Ionicons name="search" size={20} color="#999" />
-            <TextInput
-              style={styles.searchInput}
-              placeholder="Search by name or passport..."
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-            />
-          </View>
-        </View>
 
-        {/* Group Filter */}
-        <View style={styles.filterContainer}>
-          <TouchableOpacity
-            style={[styles.filterChip, !selectedGroupId && styles.filterChipActive]}
-            onPress={() => setSelectedGroupId(null)}
-          >
-            <Text style={[styles.filterChipText, !selectedGroupId && styles.filterChipTextActive]}>
-              All
-            </Text>
-          </TouchableOpacity>
-          {groups.map((group) => (
+          {/* Group Filter */}
+          <View style={styles.filterContainer}>
             <TouchableOpacity
-              key={group.id}
-              style={[styles.filterChip, selectedGroupId === group.id && styles.filterChipActive]}
-              onPress={() => setSelectedGroupId(group.id)}
+              style={[styles.filterChip, !selectedGroupId && styles.filterChipActive]}
+              onPress={() => setSelectedGroupId(null)}
             >
-              <Text style={[styles.filterChipText, selectedGroupId === group.id && styles.filterChipTextActive]}>
-                {group.name}
+              <Text style={[styles.filterChipText, !selectedGroupId && styles.filterChipTextActive]}>
+                All
               </Text>
             </TouchableOpacity>
-          ))}
-        </View>
-
-        {/* Pilgrim List */}
-        {isLoading ? (
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color="#1a5f4a" />
+            {groups.map((group) => (
+              <TouchableOpacity
+                key={group.id}
+                style={[styles.filterChip, selectedGroupId === group.id && styles.filterChipActive]}
+                onPress={() => setSelectedGroupId(group.id)}
+              >
+                <Text style={[styles.filterChipText, selectedGroupId === group.id && styles.filterChipTextActive]}>
+                  {group.name}
+                </Text>
+              </TouchableOpacity>
+            ))}
+            {/* Print All Button */}
+            <TouchableOpacity
+              style={styles.printAllChip}
+              onPress={() => setShowBulkPrintModal(true)}
+            >
+              <Ionicons name="print-outline" size={16} color="#fff" />
+              <Text style={styles.printAllChipText}>Print All</Text>
+            </TouchableOpacity>
           </View>
-        ) : (
-          <FlatList
-            data={pilgrims}
-            renderItem={renderPilgrim}
-            keyExtractor={(item) => item.id}
-            refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); loadData(); }} />
-            }
-            contentContainerStyle={styles.listContent}
-            ListEmptyComponent={
-              <View style={styles.emptyContainer}>
-                <Ionicons name="people-outline" size={64} color="#ccc" />
-                <Text style={styles.emptyText}>No pilgrims found</Text>
-              </View>
-            }
-          />
-        )}
 
-        {/* Action Buttons */}
-        <View style={styles.fabContainer}>
-          <TouchableOpacity
-            style={styles.scanPassportButton}
-            onPress={() => router.push('/admin/mrz-scan')}
-          >
-            <Ionicons name="card-outline" size={24} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.addButton}
-            onPress={() => router.push('/admin/pilgrim-form')}
-          >
-            <Ionicons name="add" size={28} color="#fff" />
-          </TouchableOpacity>
+          {/* Pilgrim List */}
+          {isLoading ? (
+            <View style={styles.loadingContainer}>
+              <ActivityIndicator size="large" color="#1a5f4a" />
+            </View>
+          ) : (
+            <FlatList
+              data={pilgrims}
+              renderItem={renderPilgrim}
+              keyExtractor={(item) => item.id}
+              numColumns={isLargeScreen ? 2 : 1}
+              key={isLargeScreen ? 'large' : 'small'}
+              columnWrapperStyle={isLargeScreen ? styles.columnWrapper : undefined}
+              refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); loadData(); }} />
+              }
+              contentContainerStyle={styles.listContent}
+              ListEmptyComponent={
+                <View style={styles.emptyContainer}>
+                  <Ionicons name="people-outline" size={64} color="#ccc" />
+                  <Text style={styles.emptyText}>No pilgrims found</Text>
+                </View>
+              }
+            />
+          )}
+
+          {/* Action Buttons */}
+          <View style={styles.fabContainer}>
+            <TouchableOpacity
+              style={styles.scanPassportButton}
+              onPress={() => router.push('/admin/mrz-scan')}
+            >
+              <Ionicons name="card-outline" size={24} color="#fff" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.addButton}
+              onPress={() => router.push('/admin/pilgrim-form')}
+            >
+              <Ionicons name="add" size={28} color="#fff" />
+            </TouchableOpacity>
+          </View>
         </View>
 
         {/* QR Modal */}
@@ -262,6 +307,20 @@ export default function PilgrimsScreen() {
             </View>
           </TouchableOpacity>
         </Modal>
+
+        {/* Print Badge Modal */}
+        <PrintBadge
+          pilgrim={selectedPilgrim}
+          visible={showPrintModal}
+          onClose={() => setShowPrintModal(false)}
+        />
+
+        {/* Bulk Print Modal */}
+        <BulkPrintBadges
+          pilgrims={pilgrims}
+          visible={showBulkPrintModal}
+          onClose={() => setShowBulkPrintModal(false)}
+        />
       </View>
     </SafeAreaView>
   );
@@ -274,6 +333,10 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+  },
+  contentWrapper: {
+    flex: 1,
+    width: '100%',
   },
   searchContainer: {
     padding: 16,
@@ -298,6 +361,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 16,
     paddingBottom: 12,
+    flexWrap: 'wrap',
+  },
+  columnWrapper: {
+    justifyContent: 'space-between',
+    paddingHorizontal: 8,
   },
   filterChip: {
     paddingHorizontal: 16,
@@ -470,5 +538,24 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: '500',
+  },
+  pilgrimCardLarge: {
+    width: '48%',
+    marginHorizontal: '1%',
+  },
+  printAllChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#9c27b0',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    marginLeft: 8,
+    gap: 4,
+  },
+  printAllChipText: {
+    color: '#fff',
+    fontSize: 13,
+    fontWeight: '600',
   },
 });
