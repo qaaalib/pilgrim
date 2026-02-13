@@ -93,7 +93,7 @@ export default function DashboardScreen() {
               <Text style={styles.userName}>{user?.name}</Text>
             </View>
             <TouchableOpacity onPress={handleLogout} style={styles.logoutButton}>
-              <Ionicons name="log-out-outline" size={24} color="#ff5252" />
+              <Icon name="log-out-outline" size={24} color="#ff5252" />
             </TouchableOpacity>
           </View>
 
@@ -103,22 +103,22 @@ export default function DashboardScreen() {
             isLargeScreen && styles.statsGridLarge
           ]}>
             <View style={[styles.statCard, { backgroundColor: '#e3f2fd' }, isLargeScreen && styles.statCardLarge]}>
-              <Ionicons name="people" size={28} color="#2196f3" />
+              <Icon name="people" size={28} color="#2196f3" />
               <Text style={styles.statValue}>{stats?.total_pilgrims || 0}</Text>
               <Text style={styles.statLabel}>Pilgrims</Text>
             </View>
             <View style={[styles.statCard, { backgroundColor: '#f3e5f5' }, isLargeScreen && styles.statCardLarge]}>
-              <Ionicons name="layers" size={28} color="#9c27b0" />
+              <Icon name="layers" size={28} color="#9c27b0" />
               <Text style={styles.statValue}>{stats?.total_groups || 0}</Text>
               <Text style={styles.statLabel}>Groups</Text>
             </View>
             <View style={[styles.statCard, { backgroundColor: '#fff3e0' }, isLargeScreen && styles.statCardLarge]}>
-              <Ionicons name="location" size={28} color="#ff9800" />
+              <Icon name="location" size={28} color="#ff9800" />
               <Text style={styles.statValue}>{stats?.total_checkpoints || 0}</Text>
               <Text style={styles.statLabel}>Checkpoints</Text>
             </View>
             <View style={[styles.statCard, { backgroundColor: '#e8f5e9' }, isLargeScreen && styles.statCardLarge]}>
-              <Ionicons name="qr-code" size={28} color="#4caf50" />
+              <Icon name="qr-code" size={28} color="#4caf50" />
               <Text style={styles.statValue}>{stats?.total_scans || 0}</Text>
               <Text style={styles.statLabel}>Total Scans</Text>
             </View>
