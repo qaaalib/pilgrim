@@ -236,7 +236,7 @@ export default function ScanScreen() {
                   scanResult.type === 'error' && styles.errorToast,
                 ]}
               >
-                <Ionicons
+                <Icon
                   name={
                     scanResult.type === 'success'
                       ? 'checkmark-circle'
@@ -255,7 +255,7 @@ export default function ScanScreen() {
                 </View>
                 {scanResult.type === 'success' && (
                   <TouchableOpacity onPress={handleException} style={styles.exceptionButton}>
-                    <Ionicons name="warning" size={20} color="#fff" />
+                    <Icon name="warning" size={20} color="#fff" />
                   </TouchableOpacity>
                 )}
               </View>
@@ -269,7 +269,7 @@ export default function ScanScreen() {
             style={styles.backButton}
             onPress={() => router.back()}
           >
-            <Ionicons name="arrow-back" size={24} color="#666" />
+            <Icon name="arrow-back" size={24} color="#666" />
             <Text style={styles.backButtonText}>Change Checkpoint</Text>
           </TouchableOpacity>
         </View>
