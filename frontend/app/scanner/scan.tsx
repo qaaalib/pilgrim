@@ -15,7 +15,7 @@ import * as Haptics from 'expo-haptics';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useScannerStore } from '../../src/store/scannerStore';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../src/components/Icon';
 import type { Pilgrim } from '../../src/types';
 
 export default function ScanScreen() {
