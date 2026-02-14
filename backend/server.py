@@ -504,14 +504,14 @@ async def list_scans(
     
     scans = await db.scan_events.find(query).sort("timestamp", -1).limit(limit).to_list(limit)
     
-    # Get related data
+    # Get related data with projection (only fetch needed fields)
     pilgrim_ids = list(set(s["pilgrim_id"] for s in scans))
     checkpoint_ids = list(set(s["checkpoint_id"] for s in scans))
     user_ids = list(set(s["scanned_by_user_id"] for s in scans))
     
-    pilgrims = await db.pilgrims.find({"id": {"$in": pilgrim_ids}}).to_list(1000)
-    checkpoints = await db.checkpoints.find({"id": {"$in": checkpoint_ids}}).to_list(100)
-    users = await db.users.find({"id": {"$in": user_ids}}).to_list(100)
+    pilgrims = await db.pilgrims.find({"id": {"$in": pilgrim_ids}}, {"id": 1, "full_name": 1}).to_list(1000)
+    checkpoints = await db.checkpoints.find({"id": {"$in": checkpoint_ids}}, {"id": 1, "name": 1}).to_list(100)
+    users = await db.users.find({"id": {"$in": user_ids}}, {"id": 1, "name": 1}).to_list(100)
     
     pilgrim_map = {p["id"]: p["full_name"] for p in pilgrims}
     checkpoint_map = {c["id"]: c["name"] for c in checkpoints}
@@ -540,12 +540,12 @@ async def export_scans_csv(
     
     scans = await db.scan_events.find(query).sort("timestamp", -1).to_list(10000)
     
-    # Get related data
+    # Get related data with projection (only fetch needed fields)
     pilgrim_ids = list(set(s["pilgrim_id"] for s in scans))
     checkpoint_ids = list(set(s["checkpoint_id"] for s in scans))
     
-    pilgrims = await db.pilgrims.find({"id": {"$in": pilgrim_ids}}).to_list(1000)
-    checkpoints = await db.checkpoints.find({"id": {"$in": checkpoint_ids}}).to_list(100)
+    pilgrims = await db.pilgrims.find({"id": {"$in": pilgrim_ids}}, {"id": 1, "full_name": 1, "passport_number": 1}).to_list(1000)
+    checkpoints = await db.checkpoints.find({"id": {"$in": checkpoint_ids}}, {"id": 1, "name": 1}).to_list(100)
     
     pilgrim_map = {p["id"]: p for p in pilgrims}
     checkpoint_map = {c["id"]: c["name"] for c in checkpoints}
