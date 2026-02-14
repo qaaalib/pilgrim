@@ -23,6 +23,28 @@ export default function RootLayout() {
   useEffect(() => {
     async function prepare() {
       try {
+        // For web, inject font CSS from CDN
+        if (Platform.OS === 'web') {
+          const fontUrl = 'https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/fonts/ionicons.ttf';
+          
+          // Create style element for font-face
+          const style = document.createElement('style');
+          style.textContent = `
+            @font-face {
+              font-family: 'Ionicons';
+              src: url('${fontUrl}') format('truetype');
+              font-weight: normal;
+              font-style: normal;
+            }
+          `;
+          document.head.appendChild(style);
+          
+          // Create a font face and load it
+          const fontFace = new FontFace('Ionicons', `url(${fontUrl})`);
+          await fontFace.load();
+          (document.fonts as any).add(fontFace);
+        }
+        
         loadAuth();
         loadOfflineQueue();
       } catch (e) {
