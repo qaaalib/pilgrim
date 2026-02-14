@@ -107,18 +107,6 @@ export default function ScanScreen() {
       }
     }
   };
-      }
-    }
-
-    // Sound feedback
-    if (sound) {
-      try {
-        await sound.replayAsync();
-      } catch (error) {
-        console.log('Sound play failed:', error);
-      }
-    }
-  };
 
   const handleBarCodeScanned = async ({ data }: { data: string }) => {
     // Prevent rapid rescans of same code
