@@ -825,6 +825,14 @@ async def parse_mrz_text(request: MRZParseRequest, current_user: UserInDB = Depe
 @api_router.post("/mrz/ocr", response_model=MRZParseResponse)
 async def ocr_mrz_image(request: MRZImageRequest, current_user: UserInDB = Depends(require_admin)):
     """Extract MRZ from passport image using OCR - image is NOT stored"""
+    
+    # Check if pytesseract is available
+    if not PYTESSERACT_AVAILABLE:
+        return MRZParseResponse(
+            success=False, 
+            error="OCR is not available in this environment. Please use manual MRZ text input instead."
+        )
+    
     try:
         logger.info("Starting MRZ OCR processing")
         
