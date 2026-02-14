@@ -117,7 +117,7 @@ export default function ScansScreen() {
       <View style={styles.scanMeta}>
         {item.offline_synced && (
           <View style={styles.syncBadge}>
-            <Ionicons name="cloud-done" size={12} color="#4caf50" />
+            <Icon name="cloud-done" size={12} color="#4caf50" />
           </View>
         )}
         <Text style={styles.scannerName}>{item.scanner_name}</Text>
