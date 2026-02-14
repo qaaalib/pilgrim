@@ -61,9 +61,17 @@ export default function ScanScreen() {
 
   const loadSound = async () => {
     try {
+      // Configure audio mode for proper playback
+      await Audio.setAudioModeAsync({
+        playsInSilentModeIOS: true,
+        staysActiveInBackground: false,
+        shouldDuckAndroid: true,
+      });
+      
+      // Use a reliable beep sound from a public CDN
       const { sound: beepSound } = await Audio.Sound.createAsync(
-        { uri: 'https://www.soundjay.com/buttons/beep-01a.mp3' },
-        { shouldPlay: false }
+        { uri: 'https://cdn.freesound.org/previews/352/352659_5121236-lq.mp3' },
+        { shouldPlay: false, volume: 1.0 }
       );
       setSound(beepSound);
     } catch (error) {
@@ -72,12 +80,33 @@ export default function ScanScreen() {
   };
 
   const playFeedback = async (success: boolean) => {
-    // Haptic feedback
+    // Haptic feedback - works on mobile
     if (Platform.OS !== 'web') {
-      if (success) {
-        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      } else {
-        await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      try {
+        if (success) {
+          await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+        } else {
+          await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+        }
+        // Also add vibration as backup
+        Vibration.vibrate(success ? 100 : [0, 100, 50, 100]);
+      } catch (hapticError) {
+        console.log('Haptic feedback failed:', hapticError);
+        // Fallback to basic vibration
+        Vibration.vibrate(success ? 100 : [0, 100, 50, 100]);
+      }
+    }
+
+    // Sound feedback
+    if (sound) {
+      try {
+        await sound.setPositionAsync(0);
+        await sound.playAsync();
+      } catch (error) {
+        console.log('Sound play failed:', error);
+      }
+    }
+  };
       }
     }
 
