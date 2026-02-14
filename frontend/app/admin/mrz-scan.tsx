@@ -16,7 +16,7 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../src/components/Icon';
 import * as api from '../../src/services/api';
 import type { MRZData, Group } from '../../src/types';
 
@@ -295,7 +295,7 @@ export default function MRZScanScreen() {
         >
           <ScrollView contentContainerStyle={styles.formContainer}>
             <View style={styles.successBanner}>
-              <Ionicons name="checkmark-circle" size={24} color="#4caf50" />
+              <Icon name="checkmark-circle" size={24} color="#4caf50" />
               <Text style={styles.successText}>Passport data extracted</Text>
             </View>
 
@@ -348,14 +348,14 @@ export default function MRZScanScreen() {
                   style={[styles.genderOption, editForm.gender === 'male' && styles.genderOptionActive]}
                   onPress={() => setEditForm({ ...editForm, gender: 'male' })}
                 >
-                  <Ionicons name="male" size={20} color={editForm.gender === 'male' ? '#fff' : '#666'} />
+                  <Icon name="male" size={20} color={editForm.gender === 'male' ? '#fff' : '#666'} />
                   <Text style={[styles.genderText, editForm.gender === 'male' && styles.genderTextActive]}>Male</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.genderOption, editForm.gender === 'female' && styles.genderOptionActive]}
                   onPress={() => setEditForm({ ...editForm, gender: 'female' })}
                 >
-                  <Ionicons name="female" size={20} color={editForm.gender === 'female' ? '#fff' : '#666'} />
+                  <Icon name="female" size={20} color={editForm.gender === 'female' ? '#fff' : '#666'} />
                   <Text style={[styles.genderText, editForm.gender === 'female' && styles.genderTextActive]}>Female</Text>
                 </TouchableOpacity>
               </View>
@@ -371,7 +371,7 @@ export default function MRZScanScreen() {
                 <Text style={selectedGroupId ? styles.selectText : styles.selectPlaceholder}>
                   {groups.find(g => g.id === selectedGroupId)?.name || 'Select group'}
                 </Text>
-                <Ionicons name="chevron-down" size={20} color="#666" />
+                <Icon name="chevron-down" size={20} color="#666" />
               </TouchableOpacity>
             </View>
 
@@ -394,7 +394,7 @@ export default function MRZScanScreen() {
               onPress={() => setEditForm({ ...editForm, assistance_needed: !editForm.assistance_needed })}
             >
               <View style={[styles.checkbox, editForm.assistance_needed && styles.checkboxChecked]}>
-                {editForm.assistance_needed && <Ionicons name="checkmark" size={16} color="#fff" />}
+                {editForm.assistance_needed && <Icon name="checkmark" size={16} color="#fff" />}
               </View>
               <Text style={styles.checkboxLabel}>Requires assistance</Text>
             </TouchableOpacity>
@@ -461,21 +461,21 @@ export default function MRZScanScreen() {
             style={[styles.modeTab, scanMode === 'file' && styles.modeTabActive]}
             onPress={() => setScanMode('file')}
           >
-            <Ionicons name="image-outline" size={18} color={scanMode === 'file' ? '#1a5f4a' : '#666'} />
+            <Icon name="image-outline" size={18} color={scanMode === 'file' ? '#1a5f4a' : '#666'} />
             <Text style={[styles.modeTabText, scanMode === 'file' && styles.modeTabTextActive]}>From File</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.modeTab, scanMode === 'camera' && styles.modeTabActive]}
             onPress={() => setScanMode('camera')}
           >
-            <Ionicons name="camera-outline" size={18} color={scanMode === 'camera' ? '#1a5f4a' : '#666'} />
+            <Icon name="camera-outline" size={18} color={scanMode === 'camera' ? '#1a5f4a' : '#666'} />
             <Text style={[styles.modeTabText, scanMode === 'camera' && styles.modeTabTextActive]}>Camera</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.modeTab, scanMode === 'manual' && styles.modeTabActive]}
             onPress={() => setScanMode('manual')}
           >
-            <Ionicons name="create-outline" size={18} color={scanMode === 'manual' ? '#1a5f4a' : '#666'} />
+            <Icon name="create-outline" size={18} color={scanMode === 'manual' ? '#1a5f4a' : '#666'} />
             <Text style={[styles.modeTabText, scanMode === 'manual' && styles.modeTabTextActive]}>Manual</Text>
           </TouchableOpacity>
         </View>
@@ -494,12 +494,12 @@ export default function MRZScanScreen() {
                       setPendingBase64(null);
                     }}
                   >
-                    <Ionicons name="close-circle" size={28} color="#f44336" />
+                    <Icon name="close-circle" size={28} color="#f44336" />
                   </TouchableOpacity>
                 </View>
               ) : (
                 <TouchableOpacity style={styles.uploadButton} onPress={pickImage}>
-                  <Ionicons name="cloud-upload-outline" size={48} color="#1a5f4a" />
+                  <Icon name="cloud-upload-outline" size={48} color="#1a5f4a" />
                   <Text style={styles.uploadTitle}>Select Passport Image</Text>
                   <Text style={styles.uploadSubtitle}>Tap to choose from gallery</Text>
                 </TouchableOpacity>
@@ -519,13 +519,13 @@ export default function MRZScanScreen() {
                 style={styles.extractButton} 
                 onPress={processSelectedImage}
               >
-                <Ionicons name="scan-outline" size={20} color="#fff" />
+                <Icon name="scan-outline" size={20} color="#fff" />
                 <Text style={styles.extractButtonText}>Extract Passport Data</Text>
               </TouchableOpacity>
             )}
 
             <View style={styles.tipsCard}>
-              <Ionicons name="warning-outline" size={20} color="#ff9800" />
+              <Icon name="warning-outline" size={20} color="#ff9800" />
               <View style={styles.tipsContent}>
                 <Text style={styles.tipsTitle}>Important:</Text>
                 <Text style={styles.tipsText}>• Select the ORIGINAL passport image file</Text>
@@ -537,7 +537,7 @@ export default function MRZScanScreen() {
 
             {!selectedImage && (
               <TouchableOpacity style={styles.selectButton} onPress={pickImage}>
-                <Ionicons name="images-outline" size={20} color="#fff" />
+                <Icon name="images-outline" size={20} color="#fff" />
                 <Text style={styles.selectButtonText}>Choose from Gallery</Text>
               </TouchableOpacity>
             )}
@@ -577,7 +577,7 @@ export default function MRZScanScreen() {
                 <ActivityIndicator color="#fff" />
               ) : (
                 <>
-                  <Ionicons name="scan" size={20} color="#fff" />
+                  <Icon name="scan" size={20} color="#fff" />
                   <Text style={styles.parseButtonText}>Parse MRZ</Text>
                 </>
               )}
@@ -612,14 +612,14 @@ export default function MRZScanScreen() {
                     {isProcessing ? (
                       <ActivityIndicator color="#fff" size="large" />
                     ) : (
-                      <Ionicons name="camera" size={32} color="#fff" />
+                      <Icon name="camera" size={32} color="#fff" />
                     )}
                   </TouchableOpacity>
                 </View>
               </CameraView>
             ) : (
               <View style={styles.noPermission}>
-                <Ionicons name="camera-outline" size={64} color="#999" />
+                <Icon name="camera-outline" size={64} color="#999" />
                 <Text style={styles.noPermissionText}>Camera permission required</Text>
                 <TouchableOpacity style={styles.permissionBtn} onPress={requestPermission}>
                   <Text style={styles.permissionBtnText}>Grant Permission</Text>
