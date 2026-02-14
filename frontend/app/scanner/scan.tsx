@@ -175,7 +175,7 @@ export default function ScanScreen() {
   if (!permission.granted) {
     return (
       <View style={styles.centerContainer}>
-        <Ionicons name="camera-outline" size={64} color="#999" />
+        <Icon name="camera-outline" size={64} color="#999" />
         <Text style={styles.permissionText}>Camera access is required to scan QR codes</Text>
         <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
           <Text style={styles.permissionButtonText}>Grant Permission</Text>
@@ -190,7 +190,7 @@ export default function ScanScreen() {
         {/* Status Header */}
         <View style={styles.header}>
           <View style={styles.checkpointBadge}>
-            <Ionicons name="location" size={16} color="#fff" />
+            <Icon name="location" size={16} color="#fff" />
             <Text style={styles.checkpointName}>{selectedCheckpoint?.name}</Text>
           </View>
           <View style={styles.statusRow}>
