@@ -18,14 +18,19 @@ import csv
 import re
 import base64
 from PIL import Image
+import httpx
 
-# Optional: pytesseract for MRZ OCR (may not be available in all environments)
+# Cloud OCR configuration
+OCR_SPACE_API_KEY = os.environ.get('OCR_SPACE_API_KEY', 'helloworld')  # Free API key
+OCR_SPACE_URL = "https://api.ocr.space/parse/image"
+
+# Optional: pytesseract for local MRZ OCR (fallback)
 try:
     import pytesseract
     PYTESSERACT_AVAILABLE = True
 except ImportError:
     PYTESSERACT_AVAILABLE = False
-    print("Warning: pytesseract not available - MRZ OCR will be disabled")
+    print("Info: pytesseract not available - using cloud OCR (OCR.space)")
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
