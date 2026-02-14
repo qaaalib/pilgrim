@@ -186,7 +186,7 @@ export default function PilgrimsScreen() {
           {groupName && (
             <View style={styles.groupHeader}>
               <TouchableOpacity onPress={() => router.back()} style={styles.backLink}>
-                <Ionicons name="arrow-back" size={20} color="#1a5f4a" />
+                <Icon name="arrow-back" size={20} color="#1a5f4a" />
               </TouchableOpacity>
               <Text style={styles.groupHeaderText}>{groupName}</Text>
               <Text style={styles.groupHeaderCount}>{pilgrims.length} pilgrims</Text>
@@ -196,7 +196,7 @@ export default function PilgrimsScreen() {
           {/* Search and Filter */}
           <View style={styles.searchContainer}>
             <View style={[styles.searchInputWrapper, isLargeScreen && { maxWidth: 500 }]}>
-              <Ionicons name="search" size={20} color="#999" />
+              <Icon name="search" size={20} color="#999" />
               <TextInput
                 style={styles.searchInput}
                 placeholder="Search by name or passport..."
