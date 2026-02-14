@@ -1,174 +1,218 @@
 import React from 'react';
-import { Text, Platform, View, StyleSheet } from 'react-native';
+import { Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import {
+  Users,
+  Layers,
+  MapPin,
+  QrCode,
+  Search,
+  LogOut,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowLeft,
+  Plus,
+  Minus,
+  Check,
+  ChevronRight,
+  ChevronLeft,
+  ChevronDown,
+  ChevronUp,
+  Menu,
+  MoreVertical,
+  RefreshCw,
+  User,
+  FileText,
+  Printer,
+  Download,
+  Cloud,
+  Trash2,
+  Pencil,
+  Scan,
+  Camera,
+  Image,
+  Heart,
+  Plane,
+  Settings,
+  Star,
+  Wifi,
+  Clock,
+  Calendar,
+  Zap,
+  Flag,
+  Bookmark,
+  Link,
+  Copy,
+  Share,
+  AlertCircle,
+  Info,
+  HelpCircle,
+  X,
+  CheckCircle,
+  XCircle,
+  Home,
+  Folder,
+  Grid,
+  List,
+  CreditCard,
+  Cross,
+} from 'lucide-react-native';
 
-// Modern SVG-like icon mapping using styled text for web
-// These are carefully chosen Unicode symbols that render consistently across browsers
-const webIconMap: Record<string, { char: string; style?: any }> = {
+// Map Ionicons names to Lucide components
+const lucideIconMap: Record<string, React.FC<any>> = {
   // Navigation & Actions
-  'log-out-outline': { char: '⎋' },
-  'arrow-back': { char: '←' },
-  'close': { char: '×' },
-  'add': { char: '+' },
-  'remove': { char: '−' },
-  'checkmark': { char: '✓' },
-  'chevron-forward': { char: '›' },
-  'chevron-back': { char: '‹' },
-  'chevron-down': { char: '▾' },
-  'chevron-up': { char: '▴' },
-  'menu': { char: '☰' },
-  'ellipsis-vertical': { char: '⋮' },
-  'ellipsis-horizontal': { char: '⋯' },
-  'refresh': { char: '↻' },
+  'log-out-outline': LogOut,
+  'arrow-back': ArrowLeft,
+  'close': X,
+  'add': Plus,
+  'remove': Minus,
+  'checkmark': Check,
+  'chevron-forward': ChevronRight,
+  'chevron-back': ChevronLeft,
+  'chevron-down': ChevronDown,
+  'chevron-up': ChevronUp,
+  'menu': Menu,
+  'ellipsis-vertical': MoreVertical,
+  'refresh': RefreshCw,
   
   // User & Auth
-  'mail-outline': { char: '✉' },
-  'lock-closed-outline': { char: '⚿' },
-  'eye-outline': { char: '◉' },
-  'eye-off-outline': { char: '◎' },
-  'person': { char: '⚇' },
-  'person-outline': { char: '⚇' },
-  'people': { char: '⚈' },
-  'people-outline': { char: '⚈' },
+  'mail-outline': Mail,
+  'lock-closed-outline': Lock,
+  'eye-outline': Eye,
+  'eye-off-outline': EyeOff,
+  'person': User,
+  'person-outline': User,
+  'people': Users,
+  'people-outline': Users,
   
   // Content & Data
-  'search': { char: '⌕' },
-  'search-outline': { char: '⌕' },
-  'qr-code': { char: '⊞' },
-  'qr-code-outline': { char: '⊞' },
-  'document': { char: '❐' },
-  'document-outline': { char: '❐' },
-  'documents': { char: '❒' },
-  'documents-outline': { char: '❒' },
-  'print': { char: '⎙' },
-  'print-outline': { char: '⎙' },
-  'download': { char: '⬇' },
-  'download-outline': { char: '⬇' },
-  'cloud-download': { char: '☁' },
-  'cloud-download-outline': { char: '☁' },
-  'trash': { char: '⌫' },
-  'trash-outline': { char: '⌫' },
-  'create': { char: '✎' },
-  'create-outline': { char: '✎' },
-  'pencil': { char: '✎' },
-  'pencil-outline': { char: '✎' },
-  'eye': { char: '◉' },
-  'card-outline': { char: '⎙' },
+  'search': Search,
+  'search-outline': Search,
+  'qr-code': QrCode,
+  'qr-code-outline': QrCode,
+  'document': FileText,
+  'document-outline': FileText,
+  'documents': FileText,
+  'documents-outline': FileText,
+  'print': Printer,
+  'print-outline': Printer,
+  'download': Download,
+  'download-outline': Download,
+  'cloud-download': Cloud,
+  'cloud-download-outline': Cloud,
+  'trash': Trash2,
+  'trash-outline': Trash2,
+  'create': Pencil,
+  'create-outline': Pencil,
+  'pencil': Pencil,
+  'pencil-outline': Pencil,
+  'eye': Eye,
+  'card-outline': CreditCard,
   
   // Location & Places
-  'location': { char: '◎' },
-  'location-outline': { char: '◎' },
-  'navigate': { char: '➤' },
-  'navigate-outline': { char: '➤' },
-  'map': { char: '⚐' },
-  'map-outline': { char: '⚐' },
-  'home': { char: '⌂' },
-  'home-outline': { char: '⌂' },
+  'location': MapPin,
+  'location-outline': MapPin,
+  'navigate': MapPin,
+  'navigate-outline': MapPin,
+  'map': MapPin,
+  'map-outline': MapPin,
+  'home': Home,
+  'home-outline': Home,
   
   // Organization
-  'layers': { char: '☰' },
-  'layers-outline': { char: '☰' },
-  'grid': { char: '⊞' },
-  'grid-outline': { char: '⊞' },
-  'list': { char: '≡' },
-  'list-outline': { char: '≡' },
-  'folder': { char: '⌧' },
-  'folder-outline': { char: '⌧' },
+  'layers': Layers,
+  'layers-outline': Layers,
+  'grid': Grid,
+  'grid-outline': Grid,
+  'list': List,
+  'list-outline': List,
+  'folder': Folder,
+  'folder-outline': Folder,
   
   // Status & Alerts
-  'checkmark-circle': { char: '✓' },
-  'checkmark-circle-outline': { char: '✓' },
-  'close-circle': { char: '✗' },
-  'close-circle-outline': { char: '✗' },
-  'alert-circle': { char: '⚠' },
-  'alert-circle-outline': { char: '⚠' },
-  'information-circle': { char: 'ℹ' },
-  'information-circle-outline': { char: 'ℹ' },
-  'warning': { char: '⚠' },
-  'warning-outline': { char: '⚠' },
-  'help-circle': { char: '?' },
-  'help-circle-outline': { char: '?' },
+  'checkmark-circle': CheckCircle,
+  'checkmark-circle-outline': CheckCircle,
+  'close-circle': XCircle,
+  'close-circle-outline': XCircle,
+  'alert-circle': AlertCircle,
+  'alert-circle-outline': AlertCircle,
+  'information-circle': Info,
+  'information-circle-outline': Info,
+  'warning': AlertCircle,
+  'warning-outline': AlertCircle,
+  'help-circle': HelpCircle,
+  'help-circle-outline': HelpCircle,
   
   // Media & Camera
-  'camera': { char: '⬚' },
-  'camera-outline': { char: '⬚' },
-  'image': { char: '▣' },
-  'image-outline': { char: '▣' },
-  'images': { char: '▣' },
-  'images-outline': { char: '▣' },
-  'scan': { char: '⊡' },
-  'scan-outline': { char: '⊡' },
-  'barcode': { char: '⌇' },
-  'barcode-outline': { char: '⌇' },
+  'camera': Camera,
+  'camera-outline': Camera,
+  'image': Image,
+  'image-outline': Image,
+  'images': Image,
+  'images-outline': Image,
+  'scan': Scan,
+  'scan-outline': Scan,
   
   // Medical & Health
-  'medical': { char: '+' },
-  'medkit': { char: '+', style: { fontWeight: 'bold' } },
-  'medkit-outline': { char: '+' },
-  'heart': { char: '♥' },
-  'heart-outline': { char: '♡' },
-  'pulse': { char: '∿' },
+  'medical': Cross,
+  'medkit': Cross,
+  'medkit-outline': Cross,
+  'heart': Heart,
+  'heart-outline': Heart,
+  'accessibility': Cross,
   
   // Transport
-  'airplane': { char: '✈' },
-  'airplane-outline': { char: '✈' },
-  'bus': { char: '⬚' },
-  'bus-outline': { char: '⬚' },
-  'car': { char: '⬚' },
-  'car-outline': { char: '⬚' },
+  'airplane': Plane,
+  'airplane-outline': Plane,
   
   // Settings
-  'settings': { char: '⚙' },
-  'settings-outline': { char: '⚙' },
-  'cog': { char: '⚙' },
-  'options': { char: '☰' },
-  'options-outline': { char: '☰' },
+  'settings': Settings,
+  'settings-outline': Settings,
+  'cog': Settings,
+  'options': Settings,
+  'options-outline': Settings,
   
   // Star & Rating
-  'star': { char: '★' },
-  'star-outline': { char: '☆' },
-  'star-half': { char: '⯪' },
+  'star': Star,
+  'star-outline': Star,
   
   // Sync & Loading
-  'sync': { char: '↻' },
-  'sync-outline': { char: '↻' },
-  'cloud-upload': { char: '↑' },
-  'cloud-upload-outline': { char: '↑' },
+  'sync': RefreshCw,
+  'sync-outline': RefreshCw,
+  'cloud-upload': Cloud,
+  'cloud-upload-outline': Cloud,
   
   // Wifi & Connection
-  'wifi': { char: '⚡' },
-  'wifi-outline': { char: '⚡' },
-  'cloud-offline': { char: '☁' },
-  'cloud-offline-outline': { char: '☁' },
+  'wifi': Wifi,
+  'wifi-outline': Wifi,
+  'cloud-offline': Cloud,
+  'cloud-offline-outline': Cloud,
   
   // Time
-  'time': { char: '⏱' },
-  'time-outline': { char: '⏱' },
-  'calendar': { char: '☷' },
-  'calendar-outline': { char: '☷' },
-  'alarm': { char: '⏰' },
-  'alarm-outline': { char: '⏰' },
+  'time': Clock,
+  'time-outline': Clock,
+  'calendar': Calendar,
+  'calendar-outline': Calendar,
+  'alarm': Clock,
+  'alarm-outline': Clock,
   
   // Misc
-  'flash': { char: '⚡' },
-  'flash-outline': { char: '⚡' },
-  'flash-off': { char: '⚡' },
-  'flash-off-outline': { char: '⚡' },
-  'flag': { char: '⚑' },
-  'flag-outline': { char: '⚐' },
-  'bookmark': { char: '⚐' },
-  'bookmark-outline': { char: '⚐' },
-  'link': { char: '⛓' },
-  'link-outline': { char: '⛓' },
-  'copy': { char: '⎘' },
-  'copy-outline': { char: '⎘' },
-  'share': { char: '↗' },
-  'share-outline': { char: '↗' },
-  'exit': { char: '↪' },
-  'exit-outline': { char: '↪' },
-  'enter': { char: '↩' },
-  'enter-outline': { char: '↩' },
-  'accessibility': { char: '♿' },
+  'flash': Zap,
+  'flash-outline': Zap,
+  'flag': Flag,
+  'flag-outline': Flag,
+  'bookmark': Bookmark,
+  'bookmark-outline': Bookmark,
+  'link': Link,
+  'link-outline': Link,
+  'copy': Copy,
+  'copy-outline': Copy,
+  'share': Share,
+  'share-outline': Share,
+  'exit': LogOut,
+  'exit-outline': LogOut,
 };
 
 interface IconProps {
@@ -184,37 +228,15 @@ export const Icon: React.FC<IconProps> = ({ name, size = 24, color = '#000', sty
     return <Ionicons name={name as any} size={size} color={color} style={style} />;
   }
   
-  // On web, use styled Unicode fallback
-  const iconConfig = webIconMap[name] || { char: '•' };
+  // On web, use Lucide icons (SVG-based, reliable)
+  const LucideIcon = lucideIconMap[name];
   
-  return (
-    <View style={[styles.iconContainer, { width: size, height: size }, style]}>
-      <Text 
-        style={[
-          styles.iconText,
-          { 
-            fontSize: size * 0.85, 
-            color,
-            lineHeight: size,
-          },
-          iconConfig.style
-        ]}
-      >
-        {iconConfig.char}
-      </Text>
-    </View>
-  );
+  if (LucideIcon) {
+    return <LucideIcon size={size} color={color} style={style} />;
+  }
+  
+  // Fallback for unmapped icons
+  return <AlertCircle size={size} color={color} style={style} />;
 };
-
-const styles = StyleSheet.create({
-  iconContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  iconText: {
-    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif',
-    textAlign: 'center',
-  },
-});
 
 export default Icon;
