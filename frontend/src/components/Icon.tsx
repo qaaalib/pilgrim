@@ -171,6 +171,13 @@ const lucideIconMap: Record<string, React.FC<any>> = {
   // Transport
   'airplane': Plane,
   'airplane-outline': Plane,
+  'airplane-arrival': PlaneLanding,
+  
+  // Sync & Cloud
+  'cloud-done': Cloud,
+  'cloud-done-outline': Cloud,
+  'cloud-offline': CloudOff,
+  'cloud-offline-outline': CloudOff,
   
   // Settings
   'settings': Settings,
