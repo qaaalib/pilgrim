@@ -292,7 +292,7 @@ export default function ScanScreen() {
                 style={styles.exceptionOption}
                 onPress={() => handleSubmitException('not_present')}
               >
-                <Ionicons name="person-remove-outline" size={24} color="#f44336" />
+                <Icon name="person-outline" size={24} color="#f44336" />
                 <Text style={styles.exceptionText}>Not Present</Text>
               </TouchableOpacity>
               
@@ -300,7 +300,7 @@ export default function ScanScreen() {
                 style={styles.exceptionOption}
                 onPress={() => handleSubmitException('medical_issue')}
               >
-                <Ionicons name="medical-outline" size={24} color="#ff9800" />
+                <Icon name="medkit-outline" size={24} color="#ff9800" />
                 <Text style={styles.exceptionText}>Medical Issue</Text>
               </TouchableOpacity>
               
@@ -308,7 +308,7 @@ export default function ScanScreen() {
                 style={styles.exceptionOption}
                 onPress={() => handleSubmitException('different_group')}
               >
-                <Ionicons name="people-outline" size={24} color="#2196f3" />
+                <Icon name="people-outline" size={24} color="#2196f3" />
                 <Text style={styles.exceptionText}>With Another Group</Text>
               </TouchableOpacity>
               
