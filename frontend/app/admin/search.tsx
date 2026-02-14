@@ -11,7 +11,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../src/components/Icon';
 import * as api from '../../src/services/api';
 import { QRDisplay } from '../../src/components/QRDisplay';
 import type { SearchResult } from '../../src/types';
@@ -58,7 +58,7 @@ export default function SearchScreen() {
           {/* Search Input */}
           <View style={styles.searchContainer}>
             <View style={styles.searchInputWrapper}>
-              <Ionicons name="search" size={20} color="#999" />
+              <Icon name="search" size={20} color="#999" />
               <TextInput
                 style={styles.searchInput}
                 placeholder="Search by name, passport, or QR code..."
@@ -70,7 +70,7 @@ export default function SearchScreen() {
               />
               {query.length > 0 && (
                 <TouchableOpacity onPress={() => setQuery('')}>
-                  <Ionicons name="close-circle" size={20} color="#999" />
+                  <Icon name="close-circle" size={20} color="#999" />
                 </TouchableOpacity>
               )}
             </View>
@@ -82,7 +82,7 @@ export default function SearchScreen() {
               {isSearching ? (
                 <ActivityIndicator size="small" color="#fff" />
               ) : (
-                <Ionicons name="search" size={20} color="#fff" />
+                <Icon name="search" size={20} color="#fff" />
               )}
             </TouchableOpacity>
           </View>
@@ -90,7 +90,7 @@ export default function SearchScreen() {
           {/* Search Result */}
           {error && (
             <View style={styles.errorContainer}>
-              <Ionicons name="alert-circle" size={48} color="#f44336" />
+              <Icon name="alert-circle" size={48} color="#f44336" />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           )}
@@ -100,7 +100,7 @@ export default function SearchScreen() {
               {/* Pilgrim Info */}
               <View style={styles.pilgrimHeader}>
                 <View style={styles.pilgrimAvatar}>
-                  <Ionicons name="person" size={32} color="#fff" />
+                  <Icon name="person" size={32} color="#fff" />
                 </View>
                 <View style={styles.pilgrimInfo}>
                   <Text style={styles.pilgrimName}>{result.pilgrim.full_name}</Text>
@@ -109,7 +109,7 @@ export default function SearchScreen() {
                   </Text>
                   {result.group_name && (
                     <View style={styles.groupBadge}>
-                      <Ionicons name="people" size={14} color="#1a5f4a" />
+                      <Icon name="people" size={14} color="#1a5f4a" />
                       <Text style={styles.groupName}>{result.group_name}</Text>
                     </View>
                   )}
@@ -128,7 +128,7 @@ export default function SearchScreen() {
                 </View>
                 {result.pilgrim.assistance_needed && (
                   <View style={[styles.infoItem, styles.assistanceItem]}>
-                    <Ionicons name="accessibility" size={16} color="#ff5722" />
+                    <Icon name="accessibility" size={16} color="#ff5722" />
                     <Text style={styles.assistanceText}>Requires Assistance</Text>
                   </View>
                 )}
@@ -146,7 +146,7 @@ export default function SearchScreen() {
                 {result.last_scan ? (
                   <View style={styles.lastScanCard}>
                     <View style={styles.lastScanIcon}>
-                      <Ionicons name="location" size={24} color="#1a5f4a" />
+                      <Icon name="location" size={24} color="#1a5f4a" />
                     </View>
                     <View style={styles.lastScanInfo}>
                       <Text style={styles.lastScanCheckpoint}>
@@ -167,7 +167,7 @@ export default function SearchScreen() {
                   </View>
                 ) : (
                   <View style={styles.noScanContainer}>
-                    <Ionicons name="location-outline" size={32} color="#ccc" />
+                    <Icon name="location-outline" size={32} color="#ccc" />
                     <Text style={styles.noScanText}>No checkpoint scans yet</Text>
                   </View>
                 )}
@@ -186,7 +186,7 @@ export default function SearchScreen() {
           {/* Initial State */}
           {!result && !error && !isSearching && (
             <View style={styles.initialContainer}>
-              <Ionicons name="search-outline" size={80} color="#ddd" />
+              <Icon name="search-outline" size={80} color="#ddd" />
               <Text style={styles.initialText}>Search for a pilgrim</Text>
               <Text style={styles.initialSubtext}>
                 Enter name, passport number, or scan a QR code
