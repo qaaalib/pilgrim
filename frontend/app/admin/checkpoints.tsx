@@ -119,17 +119,17 @@ export default function CheckpointsScreen() {
     return (
       <View style={styles.checkpointCard}>
         <View style={styles.checkpointIcon}>
-          <Ionicons name={typeInfo.icon as any} size={24} color="#1a5f4a" />
+          <Icon name={typeInfo.icon as any} size={24} color="#1a5f4a" />
         </View>
         <View style={styles.checkpointInfo}>
           <Text style={styles.checkpointName}>{item.name}</Text>
           <Text style={styles.checkpointType}>{typeInfo.label}</Text>
         </View>
         <TouchableOpacity style={styles.actionButton} onPress={() => handleEdit(item)}>
-          <Ionicons name="pencil" size={20} color="#2196f3" />
+          <Icon name="pencil" size={20} color="#2196f3" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.actionButton} onPress={() => handleDelete(item)}>
-          <Ionicons name="trash" size={20} color="#f44336" />
+          <Icon name="trash" size={20} color="#f44336" />
         </TouchableOpacity>
       </View>
     );
@@ -153,7 +153,7 @@ export default function CheckpointsScreen() {
             contentContainerStyle={styles.listContent}
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
-                <Ionicons name="location-outline" size={64} color="#ccc" />
+                <Icon name="location-outline" size={64} color="#ccc" />
                 <Text style={styles.emptyText}>No checkpoints yet</Text>
               </View>
             }
@@ -167,7 +167,7 @@ export default function CheckpointsScreen() {
             setShowModal(true);
           }}
         >
-          <Ionicons name="add" size={28} color="#fff" />
+          <Icon name="add" size={28} color="#fff" />
         </TouchableOpacity>
 
         <Modal
@@ -201,7 +201,7 @@ export default function CheckpointsScreen() {
                     style={[styles.typeOption, formType === type.value && styles.typeOptionActive]}
                     onPress={() => setFormType(type.value)}
                   >
-                    <Ionicons
+                    <Icon
                       name={type.icon as any}
                       size={20}
                       color={formType === type.value ? '#fff' : '#666'}
