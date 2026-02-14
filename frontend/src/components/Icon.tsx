@@ -123,6 +123,8 @@ const lucideIconMap: Record<string, React.FC<any>> = {
   'map-outline': MapPin,
   'home': Home,
   'home-outline': Home,
+  'bed-outline': Bed,
+  'bed': Bed,
   
   // Organization
   'layers': Layers,
