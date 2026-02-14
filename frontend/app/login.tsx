@@ -79,7 +79,7 @@ export default function LoginScreen() {
 
             <View style={styles.form}>
               <View style={styles.inputContainer}>
-                <Ionicons name="mail-outline" size={20} color="#666" style={styles.inputIcon} />
+                <Icon name="mail-outline" size={20} color="#666" />
                 <TextInput
                   style={styles.input}
                   placeholder="Email"
@@ -96,7 +96,7 @@ export default function LoginScreen() {
               </View>
 
               <View style={styles.inputContainer}>
-                <Ionicons name="lock-closed-outline" size={20} color="#666" style={styles.inputIcon} />
+                <Icon name="lock-closed-outline" size={20} color="#666" />
                 <TextInput
                   ref={passwordRef}
                   style={styles.input}
@@ -112,7 +112,7 @@ export default function LoginScreen() {
                   onPress={() => setShowPassword(!showPassword)}
                   style={styles.eyeIcon}
                 >
-                  <Ionicons
+                  <Icon
                     name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                     size={20}
                     color="#666"
