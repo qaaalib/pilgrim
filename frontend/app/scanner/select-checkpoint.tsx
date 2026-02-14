@@ -11,7 +11,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useScannerStore } from '../../src/store/scannerStore';
 import { useAuthStore } from '../../src/store/authStore';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../src/components/Icon';
 import type { Checkpoint } from '../../src/types';
 
 export default function SelectCheckpointScreen() {
