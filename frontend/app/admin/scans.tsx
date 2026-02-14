@@ -165,7 +165,7 @@ export default function ScansScreen() {
             <ActivityIndicator size="small" color="#1a5f4a" />
           ) : (
             <>
-              <Ionicons name="download-outline" size={18} color="#1a5f4a" />
+              <Icon name="download-outline" size={18} color="#1a5f4a" />
               <Text style={styles.exportText}>Export CSV</Text>
             </>
           )}
