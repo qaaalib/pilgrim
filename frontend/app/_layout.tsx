@@ -25,7 +25,8 @@ export default function RootLayout() {
       try {
         // For web, inject font CSS from CDN
         if (Platform.OS === 'web') {
-          const fontUrl = 'https://cdn.jsdelivr.net/npm/ionicons@5.5.2/dist/fonts/ionicons.ttf';
+          // Use the react-native-vector-icons font which matches expo vector-icons
+          const fontUrl = 'https://unpkg.com/react-native-vector-icons@10.2.0/Fonts/Ionicons.ttf';
           
           // Create style element for font-face
           const style = document.createElement('style');
@@ -39,10 +40,15 @@ export default function RootLayout() {
           `;
           document.head.appendChild(style);
           
-          // Create a font face and load it
-          const fontFace = new FontFace('Ionicons', `url(${fontUrl})`);
-          await fontFace.load();
-          (document.fonts as any).add(fontFace);
+          // Preload the font
+          try {
+            const fontFace = new FontFace('Ionicons', `url(${fontUrl})`);
+            await fontFace.load();
+            (document.fonts as any).add(fontFace);
+            console.log('Ionicons font loaded successfully');
+          } catch (fontError) {
+            console.warn('Font loading via FontFace API failed, using CSS fallback:', fontError);
+          }
         }
         
         loadAuth();
