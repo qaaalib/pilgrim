@@ -46,7 +46,7 @@ export default function SelectCheckpointScreen() {
       onPress={() => handleSelectCheckpoint(item)}
     >
       <View style={styles.checkpointIcon}>
-        <Ionicons 
+        <Icon 
           name={getCheckpointIcon(item.type)} 
           size={28} 
           color="#1a5f4a" 
@@ -56,7 +56,7 @@ export default function SelectCheckpointScreen() {
         <Text style={styles.checkpointName}>{item.name}</Text>
         <Text style={styles.checkpointType}>{item.type}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={24} color="#999" />
+      <Icon name="chevron-forward" size={24} color="#999" />
     </TouchableOpacity>
   );
 
@@ -82,7 +82,7 @@ export default function SelectCheckpointScreen() {
         <View style={styles.header}>
           <View style={styles.userInfo}>
             <View style={styles.avatar}>
-              <Ionicons name="person" size={20} color="#fff" />
+              <Icon name="person" size={20} color="#fff" />
             </View>
             <View>
               <Text style={styles.userName}>{user?.name}</Text>
@@ -90,14 +90,14 @@ export default function SelectCheckpointScreen() {
             </View>
           </View>
           <TouchableOpacity onPress={handleLogout} style={styles.logoutButton}>
-            <Ionicons name="log-out-outline" size={24} color="#ff5252" />
+            <Icon name="log-out-outline" size={24} color="#ff5252" />
           </TouchableOpacity>
         </View>
 
         {/* Status Bar */}
         <View style={styles.statusBar}>
           <View style={[styles.statusIndicator, isOnline ? styles.online : styles.offline]}>
-            <Ionicons 
+            <Icon 
               name={isOnline ? 'cloud-done-outline' : 'cloud-offline-outline'} 
               size={16} 
               color={isOnline ? '#4caf50' : '#ff9800'} 
@@ -108,7 +108,7 @@ export default function SelectCheckpointScreen() {
           </View>
           {offlineQueue.length > 0 && (
             <View style={styles.queueBadge}>
-              <Ionicons name="sync-outline" size={14} color="#fff" />
+              <Icon name="sync-outline" size={14} color="#fff" />
               <Text style={styles.queueText}>{offlineQueue.length} pending</Text>
             </View>
           )}
@@ -127,7 +127,7 @@ export default function SelectCheckpointScreen() {
                 }
               }}
             >
-              <Ionicons name="scan-outline" size={24} color="#1a5f4a" />
+              <Icon name="scan-outline" size={24} color="#1a5f4a" />
               <Text style={styles.modeButtonText}>Single Scan</Text>
               <Text style={styles.modeButtonDesc}>One pilgrim at a time</Text>
             </TouchableOpacity>
@@ -140,7 +140,7 @@ export default function SelectCheckpointScreen() {
                 }
               }}
             >
-              <Ionicons name="people" size={24} color="#ff9800" />
+              <Icon name="people" size={24} color="#ff9800" />
               <Text style={styles.modeButtonText}>Batch Scan</Text>
               <Text style={styles.modeButtonDesc}>Groups of 50-200</Text>
             </TouchableOpacity>
