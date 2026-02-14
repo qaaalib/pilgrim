@@ -13,6 +13,30 @@
 
 ---
 
+## Cloud OCR for MRZ Scanning ✅
+
+The app uses **OCR.space Cloud API** for passport MRZ scanning - no local installation required!
+
+### How it works:
+1. User takes photo of passport MRZ zone
+2. Image is sent to OCR.space cloud API
+3. Text is extracted and parsed
+4. Pilgrim data is auto-filled
+
+### OCR.space Features:
+- ✅ **Free tier**: 25,000 requests/month
+- ✅ **No installation**: Pure API-based
+- ✅ **Works everywhere**: Cloud deployment compatible
+- ✅ **Fast**: 1-3 seconds per image
+- ✅ **Accurate**: OCR Engine 2 optimized for typed text
+
+### To upgrade for higher volume:
+1. Get API key from https://ocr.space/ocrapi
+2. Set `OCR_SPACE_API_KEY` in backend/.env
+3. Free tier: 25k/month, Pro: 1M+/month
+
+---
+
 ## Deployment Strategy
 
 ### Phase 1: Deploy Backend + Web Admin (Emergent)
@@ -33,11 +57,14 @@
 
 ## Environment Configuration
 
-### For Deployed Backend
-The backend will use these environment variables (auto-configured by Emergent):
-- `MONGO_URL` - MongoDB connection string
-- `JWT_SECRET` - Auto-generated secure key
-- `DB_NAME` - Database name
+### Backend Environment Variables
+```env
+MONGO_URL=mongodb://localhost:27017        # Auto-configured by Emergent
+DB_NAME=pilgrim_tracker                     # Database name
+JWT_SECRET=your-secret-key                  # Change in production!
+CORS_ORIGINS=*                              # Allowed origins
+OCR_SPACE_API_KEY=helloworld               # Free key, upgrade for production
+```
 
 ### For Mobile App (Expo Go)
 Update `EXPO_PUBLIC_BACKEND_URL` in frontend/.env to point to your deployed domain:
@@ -53,17 +80,19 @@ EXPO_PUBLIC_BACKEND_URL=https://your-domain.com
 - [ ] Verify API health: `https://your-domain.com/api/`
 - [ ] Test authentication: Login as admin
 - [ ] Verify database connection: Check dashboard stats
+- [ ] Test MRZ OCR: Upload passport image
 
 ### Web Admin
 - [ ] Login works
 - [ ] Dashboard shows correct stats
 - [ ] Can create/edit pilgrims
+- [ ] MRZ passport scanning works
 - [ ] Can export scan events to CSV
 
 ### Mobile App (Expo Go)
 - [ ] Update backend URL in .env
 - [ ] Rebuild app (`expo start --clear`)
-- [ ] Test QR scanning
+- [ ] Test QR scanning with vibration/beep
 - [ ] Test offline mode
 - [ ] Verify sync when back online
 
