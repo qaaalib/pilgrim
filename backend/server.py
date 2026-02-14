@@ -18,7 +18,14 @@ import csv
 import re
 import base64
 from PIL import Image
-import pytesseract
+
+# Optional: pytesseract for MRZ OCR (may not be available in all environments)
+try:
+    import pytesseract
+    PYTESSERACT_AVAILABLE = True
+except ImportError:
+    PYTESSERACT_AVAILABLE = False
+    print("Warning: pytesseract not available - MRZ OCR will be disabled")
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
