@@ -17,7 +17,7 @@ import { Audio } from 'expo-av';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useScannerStore } from '../../src/store/scannerStore';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../src/components/Icon';
 import * as api from '../../src/services/api';
 import type { Group, Pilgrim, BatchSummary, Checkpoint } from '../../src/types';
 
@@ -291,7 +291,7 @@ export default function BatchScanScreen() {
             }}
             disabled={!selectedCheckpoint}
           >
-            <Ionicons name="scan" size={24} color="#fff" />
+            <Icon name="scan" size={24} color="#fff" />
             <Text style={styles.startButtonText}>Start Batch Scanning</Text>
           </TouchableOpacity>
 
@@ -307,7 +307,7 @@ export default function BatchScanScreen() {
   if (!permission?.granted) {
     return (
       <View style={styles.centerContainer}>
-        <Ionicons name="camera-outline" size={64} color="#999" />
+        <Icon name="camera-outline" size={64} color="#999" />
         <Text style={styles.permissionText}>Camera access required for batch scanning</Text>
         <TouchableOpacity style={styles.permissionButton} onPress={requestPermission}>
           <Text style={styles.permissionButtonText}>Grant Permission</Text>
@@ -365,7 +365,7 @@ export default function BatchScanScreen() {
                 lastScanResult.type === 'duplicate' && styles.duplicateToast,
                 lastScanResult.type === 'error' && styles.errorToast,
               ]}>
-                <Ionicons
+                <Icon
                   name={lastScanResult.type === 'success' ? 'checkmark' : lastScanResult.type === 'duplicate' ? 'copy' : 'close'}
                   size={18}
                   color="#fff"
@@ -381,7 +381,7 @@ export default function BatchScanScreen() {
         {/* Bottom Actions */}
         <View style={styles.bottomActions}>
           <TouchableOpacity style={styles.finishButton} onPress={finishBatch}>
-            <Ionicons name="checkmark-done" size={24} color="#fff" />
+            <Icon name="checkmark-done" size={24} color="#fff" />
             <Text style={styles.finishButtonText}>Finish Batch</Text>
           </TouchableOpacity>
         </View>
