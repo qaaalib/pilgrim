@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../src/components/Icon';
 import * as api from '../../src/services/api';
 import { QRDisplay } from '../../src/components/QRDisplay';
 import type { Pilgrim, ScanEvent } from '../../src/types';
@@ -66,7 +66,7 @@ export default function PilgrimProfileScreen() {
   if (!pilgrim) {
     return (
       <View style={styles.loadingContainer}>
-        <Ionicons name="person-outline" size={64} color="#ccc" />
+        <Icon name="person-outline" size={64} color="#ccc" />
         <Text style={styles.errorText}>Pilgrim not found</Text>
         <TouchableOpacity style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>Go Back</Text>
@@ -81,7 +81,7 @@ export default function PilgrimProfileScreen() {
         {/* Header with Avatar */}
         <View style={styles.header}>
           <View style={styles.avatar}>
-            <Ionicons 
+            <Icon 
               name={pilgrim.gender === 'female' ? 'person' : 'person'} 
               size={48} 
               color="#fff" 
@@ -90,13 +90,13 @@ export default function PilgrimProfileScreen() {
           <Text style={styles.name}>{pilgrim.full_name}</Text>
           {pilgrim.group_name && (
             <View style={styles.groupBadge}>
-              <Ionicons name="people" size={14} color="#1a5f4a" />
+              <Icon name="people" size={14} color="#1a5f4a" />
               <Text style={styles.groupBadgeText}>{pilgrim.group_name}</Text>
             </View>
           )}
           {pilgrim.assistance_needed && (
             <View style={styles.assistanceBadge}>
-              <Ionicons name="accessibility" size={16} color="#ff5722" />
+              <Icon name="accessibility" size={16} color="#ff5722" />
               <Text style={styles.assistanceText}>Requires Assistance</Text>
             </View>
           )}
@@ -108,7 +108,7 @@ export default function PilgrimProfileScreen() {
           
           <View style={styles.infoCard}>
             <View style={styles.infoRow}>
-              <Ionicons name="card-outline" size={20} color="#666" />
+              <Icon name="card-outline" size={20} color="#666" />
               <View style={styles.infoContent}>
                 <Text style={styles.infoLabel}>Passport Number</Text>
                 <Text style={styles.infoValue}>{pilgrim.passport_number}</Text>
@@ -118,7 +118,7 @@ export default function PilgrimProfileScreen() {
             <View style={styles.divider} />
             
             <View style={styles.infoRow}>
-              <Ionicons name="flag-outline" size={20} color="#666" />
+              <Icon name="flag-outline" size={20} color="#666" />
               <View style={styles.infoContent}>
                 <Text style={styles.infoLabel}>Nationality</Text>
                 <Text style={styles.infoValue}>{pilgrim.nationality}</Text>
@@ -128,7 +128,7 @@ export default function PilgrimProfileScreen() {
             <View style={styles.divider} />
             
             <View style={styles.infoRow}>
-              <Ionicons name="calendar-outline" size={20} color="#666" />
+              <Icon name="calendar-outline" size={20} color="#666" />
               <View style={styles.infoContent}>
                 <Text style={styles.infoLabel}>Date of Birth</Text>
                 <Text style={styles.infoValue}>{pilgrim.date_of_birth}</Text>
@@ -138,7 +138,7 @@ export default function PilgrimProfileScreen() {
             <View style={styles.divider} />
             
             <View style={styles.infoRow}>
-              <Ionicons name={pilgrim.gender === 'female' ? 'female' : 'male'} size={20} color="#666" />
+              <Icon name={pilgrim.gender === 'female' ? 'female' : 'male'} size={20} color="#666" />
               <View style={styles.infoContent}>
                 <Text style={styles.infoLabel}>Gender</Text>
                 <Text style={styles.infoValue}>{pilgrim.gender}</Text>
@@ -150,7 +150,7 @@ export default function PilgrimProfileScreen() {
             <>
               <Text style={styles.sectionTitle}>Health Notes</Text>
               <View style={styles.healthCard}>
-                <Ionicons name="medical-outline" size={20} color="#f44336" />
+                <Icon name="medical-outline" size={20} color="#f44336" />
                 <Text style={styles.healthText}>{pilgrim.health_notes}</Text>
               </View>
             </>
@@ -170,7 +170,7 @@ export default function PilgrimProfileScreen() {
           <Text style={styles.sectionTitle}>Checkpoint History</Text>
           {scanHistory.length === 0 ? (
             <View style={styles.emptyHistory}>
-              <Ionicons name="location-outline" size={32} color="#ccc" />
+              <Icon name="location-outline" size={32} color="#ccc" />
               <Text style={styles.emptyHistoryText}>No checkpoint scans yet</Text>
             </View>
           ) : (
@@ -203,7 +203,7 @@ export default function PilgrimProfileScreen() {
             style={styles.editButton}
             onPress={() => router.push({ pathname: '/admin/pilgrim-form', params: { id: pilgrim.id } })}
           >
-            <Ionicons name="pencil" size={20} color="#fff" />
+            <Icon name="pencil" size={20} color="#fff" />
             <Text style={styles.editButtonText}>Edit Pilgrim</Text>
           </TouchableOpacity>
         </View>
