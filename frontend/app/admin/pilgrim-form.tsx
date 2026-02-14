@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../src/components/Icon';
 import * as api from '../../src/services/api';
 import type { Pilgrim, Group } from '../../src/types';
 
@@ -183,7 +183,7 @@ export default function PilgrimFormScreen() {
                 style={[styles.genderOption, form.gender === 'male' && styles.genderOptionActive]}
                 onPress={() => setForm({ ...form, gender: 'male' })}
               >
-                <Ionicons
+                <Icon
                   name="male"
                   size={20}
                   color={form.gender === 'male' ? '#fff' : '#666'}
@@ -196,7 +196,7 @@ export default function PilgrimFormScreen() {
                 style={[styles.genderOption, form.gender === 'female' && styles.genderOptionActive]}
                 onPress={() => setForm({ ...form, gender: 'female' })}
               >
-                <Ionicons
+                <Icon
                   name="female"
                   size={20}
                   color={form.gender === 'female' ? '#fff' : '#666'}
@@ -218,7 +218,7 @@ export default function PilgrimFormScreen() {
               <Text style={selectedGroupName ? styles.selectText : styles.selectPlaceholder}>
                 {selectedGroupName || 'Select group'}
               </Text>
-              <Ionicons name="chevron-down" size={20} color="#666" />
+              <Icon name="chevron-down" size={20} color="#666" />
             </TouchableOpacity>
           </View>
 
@@ -241,7 +241,7 @@ export default function PilgrimFormScreen() {
             onPress={() => setForm({ ...form, assistance_needed: !form.assistance_needed })}
           >
             <View style={[styles.checkbox, form.assistance_needed && styles.checkboxChecked]}>
-              {form.assistance_needed && <Ionicons name="checkmark" size={16} color="#fff" />}
+              {form.assistance_needed && <Icon name="checkmark" size={16} color="#fff" />}
             </View>
             <Text style={styles.checkboxLabel}>Requires assistance (wheelchair, etc.)</Text>
           </TouchableOpacity>
