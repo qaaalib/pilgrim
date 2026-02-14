@@ -23,12 +23,16 @@ export default function RootLayout() {
   useEffect(() => {
     async function prepare() {
       try {
-        // For web, inject font CSS from CDN
+        // For web, load Ionicons as web component (SVG-based, more reliable)
         if (Platform.OS === 'web') {
-          // Use the react-native-vector-icons font which matches expo vector-icons
-          const fontUrl = 'https://unpkg.com/react-native-vector-icons@10.2.0/Fonts/Ionicons.ttf';
+          // Load Ionicons ESM module
+          const script = document.createElement('script');
+          script.type = 'module';
+          script.src = 'https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js';
+          document.head.appendChild(script);
           
-          // Create style element for font-face
+          // Also load the Ionicons font as backup
+          const fontUrl = 'https://unpkg.com/react-native-vector-icons@10.2.0/Fonts/Ionicons.ttf';
           const style = document.createElement('style');
           style.textContent = `
             @font-face {
@@ -39,16 +43,6 @@ export default function RootLayout() {
             }
           `;
           document.head.appendChild(style);
-          
-          // Preload the font
-          try {
-            const fontFace = new FontFace('Ionicons', `url(${fontUrl})`);
-            await fontFace.load();
-            (document.fonts as any).add(fontFace);
-            console.log('Ionicons font loaded successfully');
-          } catch (fontError) {
-            console.warn('Font loading via FontFace API failed, using CSS fallback:', fontError);
-          }
         }
         
         loadAuth();
