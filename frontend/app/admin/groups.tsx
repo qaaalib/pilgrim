@@ -104,20 +104,20 @@ export default function GroupsScreen() {
         onPress={() => router.push({ pathname: '/admin/pilgrims', params: { groupId: item.id, groupName: item.name } })}
       >
         <View style={styles.groupIcon}>
-          <Ionicons name="people" size={24} color="#1a5f4a" />
+          <Icon name="people" size={24} color="#1a5f4a" />
         </View>
         <View style={styles.groupInfo}>
           <Text style={styles.groupName}>{item.name}</Text>
           <Text style={styles.groupCount}>{item.expected_count} pilgrims</Text>
         </View>
-        <Ionicons name="chevron-forward" size={20} color="#999" />
+        <Icon name="chevron-forward" size={20} color="#999" />
       </TouchableOpacity>
       <View style={styles.groupActions}>
         <TouchableOpacity style={styles.actionButton} onPress={() => handleEdit(item)}>
-          <Ionicons name="pencil" size={20} color="#2196f3" />
+          <Icon name="pencil" size={20} color="#2196f3" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.actionButton} onPress={() => handleDelete(item)}>
-          <Ionicons name="trash" size={20} color="#f44336" />
+          <Icon name="trash" size={20} color="#f44336" />
         </TouchableOpacity>
       </View>
     </View>
@@ -141,7 +141,7 @@ export default function GroupsScreen() {
             contentContainerStyle={styles.listContent}
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
-                <Ionicons name="layers-outline" size={64} color="#ccc" />
+                <Icon name="layers-outline" size={64} color="#ccc" />
                 <Text style={styles.emptyText}>No groups yet</Text>
               </View>
             }
@@ -156,7 +156,7 @@ export default function GroupsScreen() {
             setShowModal(true);
           }}
         >
-          <Ionicons name="add" size={28} color="#fff" />
+          <Icon name="add" size={28} color="#fff" />
         </TouchableOpacity>
 
         <Modal
