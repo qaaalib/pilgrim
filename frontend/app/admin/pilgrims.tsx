@@ -15,7 +15,7 @@ import {
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '../../src/components/Icon';
 import * as api from '../../src/services/api';
 import { QRDisplay } from '../../src/components/QRDisplay';
 import { PrintBadge, BulkPrintBadges } from '../../src/components/PrintBadge';
