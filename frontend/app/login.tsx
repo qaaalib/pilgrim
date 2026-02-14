@@ -195,7 +195,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderWidth: 1,
     borderColor: '#e0e0e0',
-    gap: 12,
+  },
+  inputIcon: {
+    marginRight: 12,
   },
   input: {
     flex: 1,
