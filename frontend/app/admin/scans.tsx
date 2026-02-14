@@ -207,7 +207,7 @@ export default function ScansScreen() {
             contentContainerStyle={styles.listContent}
             ListEmptyComponent={
               <View style={styles.emptyContainer}>
-                <Ionicons name="qr-code-outline" size={64} color="#ccc" />
+                <Icon name="qr-code-outline" size={64} color="#ccc" />
                 <Text style={styles.emptyText}>No scan events yet</Text>
               </View>
             }
