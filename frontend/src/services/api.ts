@@ -5,9 +5,12 @@ import Constants from 'expo-constants';
 import type { User, Group, Pilgrim, Checkpoint, ScanEvent, DashboardStats, SearchResult, OfflineScan, MRZParseResponse, BatchSummary } from '../types';
 
 const getBaseUrl = () => {
-  const backendUrl = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL ||
+  // Check for environment variables in order of priority
+  const backendUrl = 
+    Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL ||
     process.env.EXPO_PUBLIC_BACKEND_URL ||
-    'https://hajj-tracker-3.preview.emergentagent.com';
+    (Platform.OS === 'web' ? window.location.origin : null) ||
+    'https://hajj-tracker-3.preview.emergentagent.com'; // Development fallback only
   return `${backendUrl}/api`;
 };
 
