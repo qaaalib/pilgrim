@@ -1,6 +1,4 @@
 import React from 'react';
-import { Platform } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import {
   Users,
   Layers,
@@ -61,9 +59,12 @@ import {
   List,
   CreditCard,
   Cross,
+  UserX,
+  AlertTriangle,
+  Smartphone,
 } from 'lucide-react-native';
 
-// Map Ionicons names to Lucide components
+// Map Ionicons names to Lucide components - used on ALL platforms
 const lucideIconMap: Record<string, React.FC<any>> = {
   // Navigation & Actions
   'log-out-outline': LogOut,
@@ -89,6 +90,7 @@ const lucideIconMap: Record<string, React.FC<any>> = {
   'person-outline': User,
   'people': Users,
   'people-outline': Users,
+  'person-remove-outline': UserX,
   
   // Content & Data
   'search': Search,
@@ -139,14 +141,15 @@ const lucideIconMap: Record<string, React.FC<any>> = {
   // Status & Alerts
   'checkmark-circle': CheckCircle,
   'checkmark-circle-outline': CheckCircle,
+  'checkmark-done': CheckCircle,
   'close-circle': XCircle,
   'close-circle-outline': XCircle,
   'alert-circle': AlertCircle,
   'alert-circle-outline': AlertCircle,
   'information-circle': Info,
   'information-circle-outline': Info,
-  'warning': AlertCircle,
-  'warning-outline': AlertCircle,
+  'warning': AlertTriangle,
+  'warning-outline': AlertTriangle,
   'help-circle': HelpCircle,
   'help-circle-outline': HelpCircle,
   
@@ -159,9 +162,11 @@ const lucideIconMap: Record<string, React.FC<any>> = {
   'images-outline': Image,
   'scan': Scan,
   'scan-outline': Scan,
+  'phone-portrait-outline': Smartphone,
   
   // Medical & Health
   'medical': Cross,
+  'medical-outline': Cross,
   'medkit': Cross,
   'medkit-outline': Cross,
   'heart': Heart,
@@ -199,8 +204,6 @@ const lucideIconMap: Record<string, React.FC<any>> = {
   // Wifi & Connection
   'wifi': Wifi,
   'wifi-outline': Wifi,
-  'cloud-offline': Cloud,
-  'cloud-offline-outline': Cloud,
   
   // Time
   'time': Clock,
@@ -213,6 +216,8 @@ const lucideIconMap: Record<string, React.FC<any>> = {
   // Misc
   'flash': Zap,
   'flash-outline': Zap,
+  'flash-off': Zap,
+  'flash-off-outline': Zap,
   'flag': Flag,
   'flag-outline': Flag,
   'bookmark': Bookmark,
@@ -235,20 +240,16 @@ interface IconProps {
 }
 
 export const Icon: React.FC<IconProps> = ({ name, size = 24, color = '#000', style }) => {
-  // On native platforms, use Ionicons directly (they work perfectly)
-  if (Platform.OS !== 'web') {
-    return <Ionicons name={name as any} size={size} color={color} style={style} />;
-  }
-  
-  // On web, use Lucide icons (SVG-based, reliable)
+  // Use Lucide icons on ALL platforms (SVG-based, works everywhere)
   const LucideIcon = lucideIconMap[name];
   
   if (LucideIcon) {
-    return <LucideIcon size={size} color={color} style={style} />;
+    return <LucideIcon size={size} color={color} style={style} strokeWidth={2} />;
   }
   
-  // Fallback for unmapped icons
-  return <AlertCircle size={size} color={color} style={style} />;
+  // Fallback for unmapped icons - show alert circle
+  console.warn(`Icon not found: ${name}`);
+  return <AlertCircle size={size} color={color} style={style} strokeWidth={2} />;
 };
 
 export default Icon;
